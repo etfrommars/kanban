@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>等待连接</title>
+<style>
+  html,body{height:100%;margin:0;background:#07080e;color:#e6e9f0;
+    font-family:"Microsoft YaHei",sans-serif;overflow:hidden}
+  #box{position:absolute;left:0;top:38%;width:100%;text-align:center}
+  .t{font-size:22px;color:#8d95ab}
+  .s{font-size:13px;color:#5d657c;margin-top:14px;line-height:1.7}
+  .retry{margin-top:26px;font-size:13px;color:#22d3ee}
+</style>
+</head>
+<body>
+<div id="box">
+  <div class="t">正在连接面板服务…</div>
+  <div class="s">
+    请确认电脑已开机并登录<br>
+    <span id="cnt">即将自动重试</span>
+  </div>
+  <div class="retry">轻触屏幕立即重试</div>
+</div>
+<script>
+  // 目标面板地址（与 MainActivity 保持一致）
+  var TARGET = "http://66.66.66.114:8080/dashboard";
+  var left = 10; // 秒
+
+  function pad(n){ return (n<10?"0":"")+n; }
+  function tick(){
+    document.getElementById("cnt").innerHTML = left + " 秒后自动重试…";
+    if(left <= 0){
+      // 直接加载真正的面板地址（不是刷新本兜底页）
+      location.href = TARGET;
+      return;
+    }
+    left--;
+    setTimeout(tick, 1000);
+  }
+  tick();
+
+  // 轻触立即重试
+  document.addEventListener("click", function(){ location.href = TARGET; });
+  document.addEventListener("touchstart", function(){ location.href = TARGET; });
+</script>
+</body>
+</html>

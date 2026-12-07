@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面板</title>
+<link rel="stylesheet" href="/static/panel.css?v=35">
+</head>
+<body>
+<div id="stage">
+<div class="panel">
+ <div class="pages" id="pages">
+  <div class="content">
+  <div class="page page1">
+  <main>
+    <!-- 第一行：时间 / 系统资源（含显存预留位） -->
+    <section class="row1">
+      <div class="card time-card">
+        <div class="chead"><span class="ct">本地时间</span><span class="chip">UTC+8</span></div>
+        <div class="tmid">
+          <p id="dateLine" class="dateline">—</p>
+          <p id="clock" class="clock">--:--:--</p>
+        </div>
+        <div class="tfoot"><span id="weekNum">—</span><span id="nextHoliday">—</span></div>
+      </div>
+
+      <div class="card sys-card">
+        <div class="chead"><span class="ct">系统资源</span><span class="chip ok">实时</span></div>
+        <div class="gaugerow">
+          <div class="gwrap cpu">
+            <div class="gring"><svg class="gauge" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="36"/><path class="fg" id="g-cpu"/></svg><div class="gval"><b id="v-cpu">0</b><s>%</s></div></div>
+            <div class="glab">CPU</div><div class="gsub" id="d-cpu">—</div>
+          </div>
+          <div class="gwrap mem">
+            <div class="gring"><svg class="gauge" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="36"/><path class="fg" id="g-mem"/></svg><div class="gval"><b id="v-mem">0</b><s>%</s></div></div>
+            <div class="glab">内存</div><div class="gsub" id="d-mem">—</div>
+          </div>
+          <div class="gwrap vram">
+            <div class="gring"><svg class="gauge" viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="36"/><path class="fg" id="g-vram"/></svg><div class="gval"><b id="v-vram">—</b><s></s></div></div>
+            <div class="glab">显存</div><div class="gsub" id="d-vram">预留位</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 第二行：日历 / 剪贴板(最近3条) + 千问额度 -->
+    <section class="row2">
+      <div class="card cal-card">
+        <div class="chead">
+          <span id="calTitle" class="caltitle">—</span>
+          <span class="chip" id="calLunar">—</span>
+        </div>
+        <div class="wkd"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span class="we">六</span><span class="we">日</span></div>
+        <div id="calGrid" class="calgrid"></div>
+      </div>
+
+      <div class="rightcol">
+        <div class="card clip-card">
+          <div class="chead"><span class="ct">剪贴板</span><span class="chip" id="clipCount">最近 3 条</span></div>
+          <div id="clipList" class="cliplist"></div>
+        </div>
+        <div class="card qwen-card">
+          <div class="chead"><span class="ct">千问额度</span><span class="chip" id="qwenSub">—</span></div>
+          <div id="qwenList" class="qwenlist"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+ </div><!-- /page1 -->
+
+ <div class="page page2">
+   <div class="grid-wrap">
+     <div id="btnGrid" class="btn-grid"></div>
+   </div>
+ </div>
+
+ <div class="page page3">
+  <div class="tp-bar">
+   <span class="tp-title">触控板</span>
+   <span class="tp-stat" id="tpStat">—</span>
+   <span class="tp-clock" id="tpClock">--:--:--</span>
+   <div class="back-btn" id="backBtn">主页</div>
+  </div>
+  <div class="tp-main">
+   <div class="tp-pad" id="tpPad">
+    <div class="tp-hint">单指移动 · 双指滚动 · 捏合缩放</div>
+   </div>
+  </div>
+   <div class="tp-keys">
+    <div class="tp-key" id="tpLeft">左键</div>
+    <div class="tp-key" id="tpMiddle">中键</div>
+    <div class="tp-key" id="tpRight">右键</div>
+    <div class="tp-key" id="tpCtrlC">Ctrl+C</div>
+    <div class="tp-key" id="tpCtrlX">Ctrl+X</div>
+    <div class="tp-key" id="tpCtrlV">Ctrl+V</div>
+   </div>
+ </div>
+
+ </div><!-- /content -->
+ </div><!-- /pages -->
+</div>
+<div id="nightOverlay"></div>
+</div>
+<script src="/static/dashboard.js?v=55"></script>
+</body>
+</html>

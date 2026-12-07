@@ -1,0 +1,32 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- 运行时数据 / 配置（含本机信息，不入库）----
+kanban.db
+kanban/config.json
+*.db
+
+# ---- PyInstaller 构建产物 ----
+build/
+dist/
+*.spec
+
+# ---- Android 构建产物 / 密钥 ----
+android/build/
+android/Kanban.apk
+android/Kanban.apk.idsig
+android/keystore.jks
+
+# ---- 工具链 / 大型目录 ----
+android-sdk/
+tools/
+node_modules/
+
+# ---- 系统杂项 ----
+.DS_Store
+Thumbs.db
+*.log

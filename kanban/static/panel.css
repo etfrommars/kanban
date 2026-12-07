@@ -1,0 +1,247 @@
+/* ===== 暗色面板（固定 960x540，绝对定位，兼容旧 WebView，无 flexbox/grid/transform 依赖） ===== */
+html, body { height: 100%; margin: 0; padding: 0; }
+body {
+  background: #05060a;
+  overflow: hidden;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+  color: #e6e9f0;
+  -webkit-text-size-adjust: none;
+}
+
+/* #stage = 实际视口大小；.panel 固定 960x540，左上对齐（横屏正好铺满） */
+#stage {
+  position: absolute; left: 0; top: 0;
+  width: 100%; height: 100%;
+  background: #05060a;
+  overflow: hidden;
+}
+.panel {
+  position: absolute; left: 0; top: 0;
+  width: 960px; height: 540px;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+  background: #0a0d16;
+  background-image:
+    -webkit-radial-gradient(55% 45% at 88% 0%, rgba(34,211,238,.13), transparent 72%),
+    -webkit-radial-gradient(45% 40% at 4% 100%, rgba(167,139,250,.13), transparent 72%),
+    -webkit-radial-gradient(130% 100% at 0% 0%, #0f1626 0%, #0a0d16 42%, #07080e 100%);
+  border-radius: 20px;
+  -webkit-box-shadow: 0 0 0 1px rgba(255,255,255,.06);
+  box-shadow: 0 0 0 1px rgba(255,255,255,.06);
+  overflow: hidden;
+}
+
+.card {
+  position: absolute;
+  -webkit-box-sizing: border-box; box-sizing: border-box;
+  border-radius: 14px;
+  border: 1px solid rgba(255,255,255,.07);
+  background-image:
+    -webkit-linear-gradient(top, rgba(255,255,255,.05), rgba(255,255,255,.015));
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  overflow: hidden;
+}
+
+.chead { position: absolute; left: 14px; top: 10px; right: 14px; height: 20px; }
+.ct { position: absolute; left: 0; top: 1px; font-size: 14px; letter-spacing: .14em; color: #8d95ab; }
+.chip { position: absolute; right: 0; top: 0; font-size: 12px; color: #7b8399;
+  padding: 1px 7px; border-radius: 999px; background: rgba(255,255,255,.06); }
+.chip.ok { color: #6ee7b7; background: rgba(52,211,153,.12); }
+.chip.warn { color: #fbbf24; background: rgba(251,191,36,.12); }
+
+/* ============ 第一行 y=14..192 (h178) ============ */
+/* 时间卡 x14 w340 */
+.time-card { left: 14px; top: 14px; width: 340px; height: 178px; }
+.time-card .dateline { position: absolute; left: 14px; top: 40px; margin: 0;
+  font-size: 18px; color: #9aa3b8; line-height: 22px; white-space: nowrap; }
+.time-card .clock { position: absolute; left: 10px; top: 70px; margin: 0;
+  font-family: "Courier New", monospace; font-size: 70px; font-weight: 600;
+  line-height: 70px; letter-spacing: -.03em; color: #eef1f7; }
+.time-card .tfoot { position: absolute; left: 14px; right: 14px; top: 140px;
+  font-size: 18px; color: #68708a; line-height: 22px; white-space: nowrap; }
+.time-card .tfoot span { margin-right: 16px; }
+
+/* 系统卡 x366 w580 */
+.sys-card { left: 366px; top: 14px; width: 580px; height: 178px; }
+.gwrap { position: absolute; top: 36px; width: 186px; }
+.gwrap.cpu  { left: 8px; }
+.gwrap.mem  { left: 197px; }
+.gwrap.vram { left: 386px; }
+.gring { position: relative; width: 80px; height: 80px; margin: 0 auto; }
+.gauge { width: 80px; height: 80px; }
+.gauge circle { fill: none; stroke-width: 6; }
+.gauge .bg { stroke: rgba(255,255,255,.08); }
+.gauge .fg { fill: none; stroke-width: 6; stroke-linecap: round; }
+.gwrap.cpu  .gauge .fg { stroke: #22d3ee; }
+.gwrap.mem  .gauge .fg { stroke: #a78bfa; }
+.gwrap.vram .gauge .fg { stroke: #fbbf24; }
+.gval { position: absolute; left: 0; top: 24px; width: 80px; text-align: center;
+  font-size: 22px; font-weight: 600; color: #fff; }
+.gval s { text-decoration: none; font-size: 12px; color: #7b8399; margin-left: 1px; }
+.glab { margin-top: 6px; text-align: center; font-size: 14px; color: #b6bdcd;
+  letter-spacing: .08em; }
+.gsub { margin-top: 3px; text-align: center; font-size: 12px; color: #5d657c; }
+
+/* ============ 第二行 y=204..526 (h322) ============ */
+/* 日历卡 x14 w380 */
+.cal-card { left: 14px; top: 204px; width: 380px; height: 322px; }
+.caltitle { position: absolute; left: 14px; top: 6px; font-size: 21px;
+  font-weight: 600; color: #eef1f7; }
+.cal-card .chip { left: 200px; right: auto; top: 10px; font-size: 13px; }
+.wkd { position: absolute; left: 14px; top: 50px; width: 352px; height: 22px; }
+.wkd span { position: absolute; top: 0; width: 50px; text-align: center;
+  font-size: 16px; color: #5d657c; line-height: 22px; }
+.wkd span.we { color: #8f6a76; }
+.calgrid { position: absolute; left: 14px; top: 72px; width: 352px; height: 250px; }
+.calrow { position: absolute; left: 0; width: 352px; height: 47px; }
+.calcell { position: absolute; top: 1px; width: 48px; height: 45px; margin: 1px;
+  border-radius: 7px; text-align: center; overflow: hidden; }
+.calcell .num { display: block; margin-top: 4px; font-size: 18px; color: #d7dbe6;
+  line-height: 20px; }
+.calcell .sec { display: block; margin-top: 1px; font-size: 13px; color: #69718a;
+  line-height: 14px; letter-spacing: -.02em; }
+/* 副文本按类型着色：节假日(红) > 节气(青) > 农历(灰) > 调休班(橙) */
+.calcell .sec.k-holiday { color: #ff7b72; font-weight: 600; }
+.calcell .sec.k-solar   { color: #67e8f9; }
+.calcell .sec.k-lunar   { color: #69718a; }
+.calcell .sec.k-offwork { color: #fbbf24; font-weight: 600; }
+.calcell.muted { opacity: .35; }
+.calcell.weekend .num { color: #e2a9b6; }
+.calcell.today { background: rgba(34,211,238,.08);
+  -webkit-box-shadow: 0 0 0 1px rgba(34,211,238,.6) inset;
+  box-shadow: 0 0 0 1px rgba(34,211,238,.6) inset; }
+.calcell.today .num { color: #67e8f9; }
+.calf { position: absolute; left: 14px; bottom: 10px; width: 390px; height: 20px;
+  padding-top: 7px; border-top: 1px solid rgba(255,255,255,.06); }
+.selinfo { position: absolute; left: 0; right: 0; top: 7px; font-size: 12px;
+  color: #7b8399; text-align: center; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+
+/* 右列 x406 w540 */
+.clip-card { left: 406px; top: 204px; width: 540px; height: 155px; }
+.cliplist { position: absolute; left: 14px; right: 14px; top: 32px; height: 110px; }
+.clipitem { position: absolute; left: 0; width: 512px; height: 33px;
+  border-radius: 8px; background: rgba(255,255,255,.03); }
+.clipitem .tag { position: absolute; left: 8px; top: 8px; font-size: 11px;
+  font-weight: 600; padding: 1px 5px; border-radius: 4px; }
+.tag.URL  { color: #67e8f9; background: rgba(34,211,238,.15); }
+.tag.CODE { color: #c4b5fd; background: rgba(167,139,250,.15); }
+.tag.TXT  { color: #6ee7b7; background: rgba(52,211,153,.15); }
+.tag.LONG { color: #fcd34d; background: rgba(251,191,36,.15); }
+.clipitem .txt { position: absolute; left: 52px; right: 10px; top: 4px; margin: 0;
+  font-size: 14px; color: #ccd2e0; white-space: nowrap; overflow: hidden;
+  text-overflow: ellipsis; }
+.clipitem .meta { position: absolute; left: 52px; top: 20px; margin: 0;
+  font-size: 11px; color: #5d657c; }
+.clipempty { position: absolute; left: 0; right: 0; top: 40px; text-align: center;
+  font-size: 12px; color: #5d657c; }
+
+.qwen-card { left: 406px; top: 371px; width: 540px; height: 155px; }
+.qwenlist { position: absolute; left: 14px; right: 14px; top: 32px; height: 112px; }
+.qrow { position: absolute; left: 0; width: 512px; height: 28px; }
+.qrow .qlab { position: absolute; left: 0; top: 0; font-size: 13px; color: #c2c9d8; }
+.qrow .qpct { position: absolute; right: 0; top: 0; font-size: 13px; font-weight: 600; }
+.qrow .bar { position: absolute; left: 0; top: 20px; width: 512px; height: 6px;
+  border-radius: 999px; background: rgba(255,255,255,.07); overflow: hidden; }
+.qrow .bar i { display: block; height: 100%; border-radius: 999px; background: #34d399; }
+
+/* ===== OLED 防烧屏 + 夜间调暗 ===== */
+/* 防烧屏：整屏内容周期性平移几个像素（JS 控制，分散固定亮块的烧灼） */
+#stage { -webkit-transition: -webkit-transform 1.2s ease; transition: transform 1.2s ease; }
+
+/* 夜间遮罩：盖住整屏，降低亮度（旧 WebView 不支持 filter，用黑色半透明层） */
+#nightOverlay { position: absolute; left: 0; top: 0; width: 100%; height: 100%;
+  background: #000; opacity: 0; pointer-events: none; z-index: 9999;
+  -webkit-transition: opacity 2s ease; transition: opacity 2s ease; }
+#nightOverlay.on { opacity: .55; }
+
+/* ===== 多页面滑动框架 ===== */
+/* .pages = 横向滑动层，宽 3 页(960*3)，靠 translateX 切页（旧 WebView 兼容 transform） */
+.pages { position: absolute; left: 0; top: 0; width: 2880px; height: 540px;
+  -webkit-transition: -webkit-transform .3s ease; transition: transform .3s ease;
+  cursor: default; }
+.pages.dragging { -webkit-transition: none; transition: none; }
+/* .content = OLED 防烧屏位移层（独立于 .panel 的 fit 变换和 .pages 的切页变换） */
+.content { position: absolute; left: 0; top: 0; width: 2880px; height: 540px;
+  -webkit-transition: -webkit-transform 1.2s ease; transition: transform 1.2s ease; }
+/* 三页横向排列：快捷键(左) <-> 主页(中) <-> 触控板(右)，不旋转，横屏正放 */
+.page { position: absolute; top: 0; width: 960px; height: 540px; }
+.page1 { left: 0; }
+.page2 { left: -960px; }
+.page3 { left: 960px; }
+
+/* 占位页内容（第二/三屏后续填充） */
+.ph { position: absolute; left: 0; top: 210px; width: 960px; text-align: center; }
+.ph-ico { font-size: 64px; color: #22d3ee; opacity: .5; line-height: 1; }
+.ph-title { margin-top: 18px; font-size: 26px; font-weight: 600; color: #e6e9f0; }
+.ph-sub { margin-top: 10px; font-size: 16px; color: #7b8399; }
+/* 第三屏右上角返回主页按钮（第三屏禁用滑动返回，改用此按钮） */
+.back-btn { position: absolute; left: 836px; top: 14px; width: 104px; height: 42px;
+  line-height: 42px; text-align: center; font-size: 16px; color: #22d3ee;
+  border: 1px solid rgba(34,211,238,.55); border-radius: 10px;
+  background-image: -webkit-linear-gradient(top, rgba(34,211,238,.14), rgba(34,211,238,.05));
+  -webkit-tap-highlight-color: transparent; cursor: pointer; }
+.back-btn:active { background-image: -webkit-linear-gradient(top, rgba(34,211,238,.3), rgba(34,211,238,.18)); }
+
+/* ===== 第三屏：笔记本触摸板（960x540 横屏） ===== */
+/* 顶部工具栏 y0..44 */
+.tp-bar { position: absolute; left: 0; top: 0; width: 960px; height: 44px; }
+.tp-title { position: absolute; left: 16px; top: 12px; font-size: 17px;
+  font-weight: 600; color: #e6e9f0; letter-spacing: .1em; }
+.tp-stat { position: absolute; left: 92px; top: 15px; font-size: 12px; color: #6ee7b7; }
+/* 顶栏正中间：当前时间 */
+.tp-clock { position: absolute; left: 50%; top: 10px; width: 140px; margin-left: -70px;
+  text-align: center; font-size: 20px; font-weight: 600; color: #e6e9f0;
+  letter-spacing: .04em; font-variant-numeric: tabular-nums; }
+.tp-bar .back-btn { left: 836px; top: 6px; height: 32px; line-height: 32px; font-size: 14px; }
+
+/* 主区 y44..456：手势区 */
+.tp-main { position: absolute; left: 0; top: 44px; width: 960px; height: 404px; }
+.tp-pad { position: absolute; left: 12px; top: 8px; width: 936px; height: 388px;
+  display: -webkit-flex; display: flex; -webkit-justify-content: center; justify-content: center; -webkit-align-items: center; align-items: center;
+  border-radius: 14px; border: 1px solid rgba(255,255,255,.09);
+  background-image: -webkit-linear-gradient(top, rgba(255,255,255,.05), rgba(255,255,255,.015));
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.tp-hint { font-size: 18px; color: #5d657c; letter-spacing: .08em; pointer-events: none; text-align: center; font-weight: 400; }
+/* 底部按键区：Flexbox 单排 6 键，space-between 均匀分布，统一尺寸 138x50 */
+.tp-keys { position: absolute; left: 12px; top: 462px; width: 936px; height: 50px;
+  display: -webkit-flex; display: flex;
+  -webkit-justify-content: space-between; justify-content: space-between;
+  -webkit-align-items: center; align-items: center; }
+.tp-key { -webkit-flex: 0 0 138px; flex: 0 0 138px; width: 138px; height: 50px;
+  border-radius: 10px; border: 1px solid rgba(34,211,238,.55);
+  background-image: -webkit-linear-gradient(top, rgba(34,211,238,.14), rgba(34,211,238,.05));
+  color: #22d3ee; font-size: 14px; cursor: pointer;
+  display: -webkit-flex; display: flex;
+  -webkit-justify-content: center; justify-content: center;
+  -webkit-align-items: center; align-items: center;
+  text-align: center; white-space: nowrap; overflow: hidden; -webkit-tap-highlight-color: transparent; }
+.tp-key:active { background-image: -webkit-linear-gradient(top, rgba(34,211,238,.3), rgba(34,211,238,.18)); }
+.tp-key.down { background-image: -webkit-linear-gradient(top, rgba(34,211,238,.3), rgba(34,211,238,.18)); }
+
+/* ===== 第二屏：PC 快捷键/应用启动 5列×3行格子 ===== */
+.grid-wrap { position: absolute; left: 0; top: 0; width: 960px; height: 540px; }
+.btn-grid { position: absolute; left: 21px; top: 15px; width: 918px; height: 510px; }
+.btn-cell { position: absolute; width: 160px; height: 160px;
+  border-radius: 12px; border: 1px solid rgba(255,255,255,.08);
+  background-image: -webkit-linear-gradient(top, rgba(255,255,255,.06), rgba(255,255,255,.02));
+  -webkit-box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.05);
+  text-align: center; overflow: hidden; }
+/* 青色边框小框：格内居中（旧 WebView 用负 margin 替代 transform 居中） */
+.btn-ico { position: absolute; left: 50%; top: 50%;
+  width: 120px; height: 120px; margin: -60px 0 0 -60px;
+  border: 3px solid #22d3ee; border-radius: 14px;
+  -webkit-box-sizing: border-box; box-sizing: border-box; }
+.btn-ico.off { border-color: #3a4152; }
+/* 标签：框内正中，过长自动换行（旧 WebView 最稳妥：绝对定位给确定宽度 + 负 margin 垂直居中） */
+.btn-label { position: absolute; left: 8px; right: 8px; top: 50%; margin-top: -10px;
+  font-size: 16px; color: #d7dbe6; text-align: center; line-height: 20px;
+  word-wrap: break-word; word-break: break-all; white-space: normal; overflow: hidden; }
+.btn-label.off { color: #6b7488; }
+.btn-label.off { color: #6b7488; }
+/* 点按反馈 */
+.btn-cell:active { background-image: -webkit-linear-gradient(top, rgba(34,211,238,.16), rgba(34,211,238,.06)); }
+
+

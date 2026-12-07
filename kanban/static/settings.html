@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>上位机设置</title>
+<link rel="stylesheet" href="/static/settings.css?v=7">
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">
+    <h1>上位机设置</h1>
+    <div class="nav"><a href="/pair">配对二维码</a><a href="/dashboard">面板</a></div>
+  </div>
+
+  <div class="card">
+    <span class="ct">运行状态</span>
+    <div class="stat">
+      <div class="item"><div class="k">服务状态</div><div class="v ok" id="sRunning">—</div></div>
+      <div class="item"><div class="k">局域网 IP</div><div class="v cy" id="sIp">—</div></div>
+      <div class="item"><div class="k">访问地址</div><div class="v" id="sUrl">—</div></div>
+      <div class="item"><div class="k">已连接设备</div><div class="v" id="sDev">—</div></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <span class="ct">第二屏按钮（15 格 · 快捷键 / 应用启动）</span>
+    <div class="hint" style="margin:0 0 10px;">应用=填程序路径（如 calc.exe）；快捷键=填按键序列（如 win+d、ctrl+c、f5）。改完点本行「保存」，手机第二屏 2 秒内自动同步。「测试」在本机立即执行一次。</div>
+    <div id="btnRows"></div>
+  </div>
+
+  <div class="card">
+    <span class="ct">软件设置</span>
+    <div class="row">
+      <label for="port">服务端口</label>
+      <input type="text" id="port" placeholder="8080">
+    </div>
+    <div class="hint" style="margin-top:-8px;margin-bottom:16px;">修改后服务自动切换到新端口，页面会自动跳转。</div>
+    <div class="row">
+      <label>开机自启</label>
+      <label class="check"><input type="checkbox" id="autostart"><span>开机自动启动上位机</span></label>
+    </div>
+    <div class="btn-row"><button class="btn" id="save">保存</button></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<script src="/static/settings.js?v=7"></script>
+</body>
+</html>
